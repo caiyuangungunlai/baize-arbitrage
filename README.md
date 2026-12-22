@@ -2,6 +2,11 @@
 
 **opc|白泽 · 借AI之翼，立财富之基，守修行之魂**
 
+## 🌐 网页版工具（点开直接用，不用装）
+
+**https://caiyuangungunlai.github.io/baize-arbitrage/**
+
+手机/电脑点开就能用：输入参数出结果，可复制/下载。免费版直接用，付费档见爱发电 https://afdian.com/a/opcbaize
 不预测涨跌，寻找全球市场定价偏差。研究工具，**不是投资建议，不承诺收益，不自动下单，不需要交易/提现权限。**
 
 配套文章：《BAIZE ARBITRAGE：不预测涨跌，寻找全球市场定价偏差》（writing 仓库）。
@@ -12,7 +17,7 @@
 python3 baize_arb.py demo     # 离线模拟数据：资金费率差扫描+净收益+评分
 python3 baize_arb.py scan     # 尝试 Binance 公开行情（无密钥），失败自动降级模拟并标注
 python3 baize_arb.py calc --notional 1000 --rate-a 0.0001 --rate-b -0.00005 --days 7
-python3 baize_arb.py serve    # 网页版 http://127.0.0.1:8770
+python3 baize_arb.py serve    # 网页版 （本地运行后浏览器打开）
 ```
 
 ## 它算什么
