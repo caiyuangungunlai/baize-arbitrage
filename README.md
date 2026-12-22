@@ -5,6 +5,7 @@
 ## 🌐 网页版工具（点开直接用，不用装）
 
 **https://caiyuangungunlai.github.io/baize-arbitrage/**
+> ⚠️ 工具页启用中：若上方链接暂时打不开，是 GitHub Pages 尚未启用（仓库 Settings → Pages → Deploy from a branch → main → /docs → Save 后约 1 分钟可用）。
 
 手机/电脑点开就能用：输入参数出结果，可复制/下载。免费版直接用，付费档见爱发电 https://afdian.com/a/opcbaize
 不预测涨跌，寻找全球市场定价偏差。研究工具，**不是投资建议，不承诺收益，不自动下单，不需要交易/提现权限。**
