@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAIZE ARBITRAGE｜全球套利机会雷达｜opc|白泽</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#faf7f0;color:#2b2620;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 10px}h1{font-size:26px;margin:0 0 6px;color:#3a3226}
+.slogan{color:#a07d2c;letter-spacing:2px;font-size:14px}.sub{color:#6b6257}
+.card{background:#fff;border:1px solid #e8dfc9;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(160,125,44,.08)}
+label{display:block;font-size:14px;color:#6b6257;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd2b8;border-radius:9px;font-size:16px;background:#fffdf8}
+button{background:#b8912f;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:14px 8px 0 0}
+button.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a}
+pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee3c8;padding:8px;text-align:left}
+.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:140px;background:#fffdf8;border:1px solid #e8dfc9;border-radius:10px;padding:12px;text-align:center}
+.big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
+.score{font-size:34px;font-weight:800;color:#8a6d1f}
+</style></head>
+<body><div class="wrap"><header><h1>BAIZE ARBITRAGE｜全球套利机会雷达</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div><p class="sub">资金费率差净收益计算器：扣成本后还剩多少，一算便知。</p></header>
+
+<div class="card"><h3>① 输入参数</h3>
+<label>名义本金（USDT）</label><input id="notional" type="number" placeholder="1000">
+<label>A所资金费率 %（每8小时）</label><input id="ra" type="number" step="0.001" placeholder="0.01">
+<label>B所资金费率 %（每8小时）</label><input id="rb" type="number" step="0.001" placeholder="-0.005">
+<label>持有天数</label><input id="days" type="number" placeholder="7">
+<label>总手续费+滑点 %（开平合计）</label><input id="fee" type="number" step="0.01" placeholder="0.2">
+<button onclick="run()">算净收益</button></div>
+<div class="card" id="out" style="display:none"><h3>② 结果</h3><pre id="res"></pre>
+<button class="ghost" onclick="cp('res')">复制</button></div>
+<script>
+function run(){var no=n('notional',1000),ra=n('ra',0.01)/100,rb=n('rb',-0.005)/100,d=n('days',7),fee=n('fee',0.2)/100;
+var spread=Math.abs(ra-rb),periods=d*3,gross=no*spread*periods,cost=no*fee,net=gross-cost;
+var netApr=no>0?net/no*365/d*100:0;
+var score=net<=0?20:Math.min(95,50+netApr);
+var grade=score>=80?'优先研究':score>=65?'模拟验证':score>=50?'观察':'排除';
+document.getElementById('out').style.display='block';
+document.getElementById('res').innerText='费率差：'+(spread*100).toFixed(4)+'% / 8小时，'+d+'天共 '+periods+' 期\n毛收益：'+gross.toFixed(2)+' USDT\n成本（手续费+滑点）：-'+cost.toFixed(2)+' USDT\n净收益：'+net.toFixed(2)+' USDT（净年化约 '+netApr.toFixed(1)+'%）\n机会评分（简化）：'+score.toFixed(0)+' 分 → '+grade+'\n\n⚠️ 研究工具，不是投资建议，不承诺收益，不自动下单。费率会变、价差会收敛，先模拟30天再谈小额实盘。';}
+</script>
+<div class="card"><h3>价格与入口</h3><div class="price">
+<div><div class="big">免费</div>本页工具直接用</div>
+<div><div class="big">¥99</div>工作流包档<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
+<div><div class="big">¥499</div>一对一诊断<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div>
+</div><p class="note">只需付 1 个月，平台不自动续费。不承诺收入/排名/引用/订单。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a></p></div>
+<script>
+function cp(id){var t=document.getElementById(id);navigator.clipboard.writeText(t.innerText||t.value).then(function(){alert('已复制')})}
+function dl(name,id){var t=document.getElementById(id).innerText;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+function v(id){return document.getElementById(id).value.trim()}
+function n(id,d){var x=parseFloat(v(id));return isNaN(x)?d:x}
+</script>
+</div></body></html>
